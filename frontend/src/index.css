@@ -1,0 +1,78 @@
+:root {
+  --gradient-start: #F54B64;
+  --gradient-end: #F78361;
+  --bg: #FFFFFF;
+  --text: #1a1a1a;
+  --text-muted: #6b7280;
+  --shadow: rgba(0, 0, 0, 0.06);
+  --shadow-hover: rgba(245, 75, 100, 0.15);
+  --border: #e5e7eb;
+  --status-moderation: #f59e0b;
+  --status-published: #10b981;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --transition: 0.2s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input, textarea {
+  font-family: inherit;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  color: white;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px var(--shadow-hover);
+}
+
+.btn-outline {
+  border: 2px solid var(--border);
+  color: var(--text);
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  transition: border-color var(--transition), color var(--transition);
+}
+.btn-outline:hover {
+  border-color: var(--gradient-start);
+  color: var(--gradient-start);
+}

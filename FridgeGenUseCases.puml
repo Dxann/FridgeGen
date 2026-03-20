@@ -1,0 +1,49 @@
+@startuml
+
+left to right direction
+skinparam style strictuml
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+actor "Пользователь" as User
+actor "Администратор" as Admin
+
+rectangle "Функции пользователей" {
+  (вход / регистрация) as UC_User
+  (Создание и редактирование рецептов) as UC_Recipe
+  (Лайк рецепта) as UC_RecipeLike
+  (Избранное рецептов) as UC_FavoriteRecipe
+  (Учёт просмотров рецепта) as UC_RecipeView
+  (Комментарии к рецепту и ответы) as UC_RecipeComment
+  (Лайк комментария) as UC_RecipeCommentLike
+  (Подписки на авторов) as UC_Subscription
+  (Уведомления) as UC_Notification
+}
+
+rectangle "Функции администраторов" {
+  (Управление администраторами) as UC_AdminUser
+  (Управление категориями) as UC_Category
+  (Управление продуктами/ингредиентами) as UC_Product
+  (Управление баннерами) as UC_Banner
+  (Настройки сайта) as UC_SiteSetting
+  (Уведомления - админ) as UC_NotificationAdmin
+}
+
+User --> UC_User
+User --> UC_Recipe
+User --> UC_RecipeLike
+User --> UC_FavoriteRecipe
+User --> UC_RecipeView
+User --> UC_RecipeComment
+User --> UC_RecipeCommentLike
+User --> UC_Subscription
+User --> UC_Notification
+
+Admin --> UC_AdminUser
+Admin --> UC_Category
+Admin --> UC_Product
+Admin --> UC_Banner
+Admin --> UC_SiteSetting
+Admin --> UC_NotificationAdmin
+
+@enduml

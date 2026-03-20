@@ -1,0 +1,46 @@
+@startuml
+
+left to right direction
+skinparam style strictuml
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+
+skinparam usecase {
+  BackgroundColor #90EE90
+  BorderColor #c3ffc3
+}
+
+actor "Пользователь" as Userф
+actor "Администратор" as Admin
+
+rectangle "Use Cases" {
+  usecase "Регистрация пользователя" as UC_Users
+  usecase "Добавление рецепта" as UC_Recipes
+  usecase "Управление лайками/комментариями" as UC_RecipeLikes
+  usecase "Просмотр рецепта" as UC_RecipeViews
+  usecase "Управление подписками" as UC_Subscriptions
+  usecase "Управление уведомлениями" as UC_Notifications
+  usecase "Управление администраторами" as UC_AdminUsers
+  usecase "Управление категориями/продуктами" as UC_Categories
+}
+
+User --> UC_Users
+User --> UC_Recipes
+User --> UC_RecipeLikes
+User --> UC_RecipeViews
+User --> UC_Subscriptions
+User <-- UC_Notifications
+User <-- UC_Categories
+
+UC_Users --> Admin
+UC_Recipes --> Admin
+UC_RecipeLikes --> Admin
+UC_RecipeViews --> Admin
+UC_Subscriptions --> Admin
+
+Admin --> UC_AdminUsers
+Admin --> UC_Categories
+Admin --> UC_Notifications
+
+@enduml

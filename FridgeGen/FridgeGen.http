@@ -1,0 +1,6 @@
+@FridgeGen_HostAddress = http://localhost:5237
+
+GET {{FridgeGen_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

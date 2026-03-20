@@ -1,0 +1,46 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cookgenGradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f54b64"></stop>
+      <stop offset="100%" stop-color="#f78361"></stop>
+    </linearGradient>
+
+    <!-- Мягкий блеск -->
+    <radialGradient id="flameHighlight" cx="0.5" cy="0.3" r="0.45">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.3"></stop>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"></stop>
+    </radialGradient>
+  </defs>
+
+  <!-- Круговая обводка -->
+  <circle cx="256" cy="256" r="200" stroke="url(#cookgenGradient)" stroke-width="18" fill="none"></circle>
+
+  <!-- Основное пламя (широкое, выходит из нижней части круга) -->
+  <path fill="url(#cookgenGradient)" d="
+      M176 456
+      C176 410 210 380 230 345
+      C245 315 245 285 235 255
+      C225 220 240 185 256 155
+      C272 185 287 220 277 255
+      C267 285 267 315 282 345
+      C302 380 336 410 336 456
+      C305 440 285 432 256 432
+      C227 432 207 440 176 456
+      Z
+    "></path>
+
+  <!-- Блеск на основном пламени -->
+  <ellipse cx="256" cy="250" rx="65" ry="85" fill="url(#flameHighlight)"></ellipse>
+
+  <!-- Мини-пламя (отдельно, НЕ касается основного) -->
+  <path fill="url(#cookgenGradient)" d="
+      M320 120
+      C310 145 308 165 312 185
+      C316 205 332 215 332 235
+      C332 255 312 270 300 285
+      C330 280 360 255 366 225
+      C372 195 352 165 332 145
+      C328 140 324 132 320 120
+      Z
+    "></path>
+</svg>

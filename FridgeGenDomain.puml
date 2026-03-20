@@ -1,0 +1,189 @@
+@startuml
+
+skinparam style strictuml
+skinparam classAttributeIconSize 0
+hide empty members
+
+package "FridgeGen.Domain.Entities" {
+
+  class User {
+    +Id: Guid
+    +UserName: string
+    +NormalizedUserName: string
+    +Email: string
+    +NormalizedEmail: string
+    +PasswordHash: string
+    +DisplayName: string?
+    +AvatarUrl: string?
+    +Bio: string?
+    +CreatedAt: DateTime
+    +LastLoginAt: DateTime?
+    +IsBanned: bool
+    +IsDeleted: bool
+  }
+
+
+  class Category {
+    +Id: Guid
+    +Name: string
+    +Description: string?
+    +IconUrl: string?
+    +DisplayOrder: int
+    +IsCalorieCalculator: bool
+  }
+
+  class ProductCategory {
+    +Id: Guid
+    +Name: string
+    +IconUrl: string?
+    +DisplayOrder: int
+  }
+
+  class Product {
+    +Id: Guid
+    +Name: string
+    +Unit: string
+    +IconUrl: string?
+    +ProductCategoryId: Guid?
+    +DisplayOrder: int
+  }
+
+  class Recipe {
+    +Id: Guid
+    +AuthorId: Guid
+    +Title: string
+    +Description: string
+    +CookingTimeMinutes: int
+    +CaloriesPerServing: int?
+    +ServingsCount: int
+    +CategoryId: Guid
+    +Status: RecipeStatus
+    +RejectionComment: string?
+    +CreatedAt: DateTime
+    +PublishedAt: DateTime?
+    +DescriptionType: string
+    +TextDescription: string?
+  }
+
+  class RecipeImage {
+    +Id: Guid
+    +RecipeId: Guid
+    +Url: string
+    +OrderIndex: int
+  }
+
+  class RecipeStep {
+    +Id: Guid
+    +RecipeId: Guid
+    +OrderIndex: int
+    +Description: string
+    +ImageUrl: string?
+  }
+
+  class RecipeIngredient {
+    +Id: Guid
+    +RecipeId: Guid
+    +ProductId: Guid?
+    +ProposedName: string?
+    +ProposedUnit: string?
+    +Amount: string
+    +OrderIndex: int
+  }
+
+  class RecipeProduct {
+    +RecipeId: Guid
+    +ProductId: Guid
+  }
+
+  class RecipeLike {
+    +RecipeId: Guid
+    +UserId: Guid
+  }
+
+  class FavoriteRecipe {
+    +RecipeId: Guid
+    +UserId: Guid
+    +AddedAt: DateTime
+  }
+
+  class RecipeView {
+    +Id: Guid
+    +RecipeId: Guid
+    +UserId: Guid?
+    +ViewedAt: DateTime
+  }
+
+  class RecipeComment {
+    +Id: Guid
+    +RecipeId: Guid
+    +UserId: Guid
+    +ParentCommentId: Guid?
+    +Text: string
+    +CreatedAt: DateTime
+  }
+
+  class RecipeCommentLike {
+    +CommentId: Guid
+    +UserId: Guid
+    +CreatedAt: DateTime
+  }
+
+  class Subscription {
+    +SubscriberId: Guid
+    +FollowingId: Guid
+    +SubscribedAt: DateTime
+  }
+
+
+  class Notification {
+    +Id: Guid
+    +UserId: Guid
+    +Type: NotificationType
+    +Title: string
+    +Message: string?
+    +RelatedRecipeId: Guid?
+    +RelatedUserId: Guid?
+    +IsRead: bool
+    +CreatedAt: DateTime
+  }
+
+
+}
+
+' --- Relationships (based on EF Core model snapshot) ---
+
+User "1" <-- "0..*" Recipe : Автор
+Category "1" <-- "0..*" Recipe : Категория
+
+Recipe "1" *-- "0..*" RecipeImage : Изображения
+Recipe "1" *-- "0..*" RecipeStep : Шаги
+Recipe "1" *-- "0..*" RecipeIngredient : Ингредиенты
+
+Product "0..1" <-- "0..*" RecipeIngredient : Продукт
+
+Recipe "1" <-- "0..*" RecipeLike
+User  "1" <-- "0..*" RecipeLike
+
+Recipe "1" <-- "0..*" FavoriteRecipe
+User  "1" <-- "0..*" FavoriteRecipe
+
+Recipe "1" <-- "0..*" RecipeView
+
+Recipe "1" <-- "0..*" RecipeComment
+User  "1" <-- "0..*" RecipeComment
+RecipeComment "0..1" <-- "0..*" RecipeComment : РодительскийКомментарий
+
+RecipeComment "1" <-- "0..*" RecipeCommentLike
+User "1" <-- "0..*" RecipeCommentLike
+
+User "1" <-- "0..*" Subscription : Подписчик
+User "1" <-- "0..*" Subscription : НаКогоПодписан
+
+User "1" <-- "0..*" Notification
+
+ProductCategory "1" <-- "0..*" Product : КатегорияПродукта
+
+Recipe "1" <-- "0..*" RecipeProduct
+Product "1" <-- "0..*" RecipeProduct
+
+@enduml
